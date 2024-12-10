@@ -1,0 +1,61 @@
+│
+├── API
+│   ├── APIGateway
+│   └── API.csproj
+│
+├── Client
+│   ├── frontend-app
+│   └── frontend-app.csproj
+│
+├── Internal
+│   ├── Events
+│   ├── Messaging
+│   └── internal.csproj
+│
+├── Services
+│   ├── IdentityService
+│   │   ├── Controllers
+│   │   ├── Models
+│   │   ├── Repositories
+│   │   ├── Services
+│   │   ├── IdentityService.csproj
+│   ├── ProductService
+│   │   ├── Controllers
+│   │   ├── Models
+│   │   ├── Repositories
+│   │   ├── Services
+│   │   ├── ProductService.csproj
+│   └── OrderService
+│       ├── Controllers
+│       ├── Models
+│       ├── Repositories
+│       ├── Services
+│       ├── OrderService.csproj
+│
+├── Storage
+│   ├── Database
+│   ├── Migrations
+│   └── storage.csproj
+│
+├── Public
+│   ├── APIs
+│   ├── Documentation
+│   └── public.csproj
+│
+├── Shared
+│   ├── DTOs
+│   ├── Events
+│   └── Shared.csproj
+│
+├── Infrastructure
+│   ├── Data
+│   ├── Messaging
+│   └── Infrastructure.csproj
+│
+├── Notification
+│   ├── Email
+│   ├── SMS
+│   ├── Push
+│   └── notification.csproj
+│
+└── MyMicroservicesProject.sln

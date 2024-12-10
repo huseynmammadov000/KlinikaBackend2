@@ -1,0 +1,5 @@
+1.DropDown bayraq
+2.DropDown nomre (css)
+3.Xow gorduk (font)
+4.Daxil ol buttonu(page)
+5.blob

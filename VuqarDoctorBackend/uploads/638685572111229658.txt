@@ -1,0 +1,408 @@
+npx @react-native-community/cli@latest init myrnproject
+
+cd myrnproject
+
+npm start
+
+a
+======================
+
+cd android
+
+./gradlew clean
+
+npm start -- --reset-cache
+
+
+
+==============================
+npm i react-native-safe-area-context
+
+npm install nativewind
+npm install --save-dev tailwindcss@3.3.2
+
+npx tailwindcss init
+
+tailwindcss.config.js -->/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: ["./App.{js,jsx,ts,tsx}", "./src/**/*.{js,jsx,ts,tsx}"],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+}
+
+
+
+babel.config.js --> module.exports = {
+  presets: ['module:@react-native/babel-preset'],
+  plugins: [
+    "nativewind/babel",
+    [
+      'module-resolver',
+      {
+        root: ['./'],
+        alias: {
+          '@stacks': './src/stacks',
+          '@screens': './src/screens',
+          '@common': './src/common',
+          '@utils': './src/utils',
+          '@icons': './assets/icons',
+          '@images': './assets/images',
+          '@locales': './src/locales',
+        },
+      },
+    ],
+
+  ],
+};
+
+HOmePage -->
+
+import {StyleSheet, Text, View} from 'react-native';
+import React from 'react';
+import {styled} from 'nativewind';
+
+const StyledView = styled(View);
+const StyledText = styled(Text);
+const Homepage = () => {
+  return (
+    <StyledView className="flex-1 bg-red-800">
+      <StyledText className='text-3xl m-4 text-white'>Homepage</StyledText>
+    </StyledView>
+  );
+};
+
+export default Homepage;
+
+
+
+StyledComponents.jsx -->import {styled} from 'nativewind';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  ImageBackground,
+  Image,
+  TextInput,
+  ScrollView,
+  TouchableWithoutFeedback,
+} from 'react-native';
+ 
+export const StyledView = styled(View);
+export const StyledScrollView = styled(ScrollView);
+export const StyledText = styled(Text);
+export const StyledTouchableOpacity = styled(TouchableOpacity);
+export const StyledImageBackground = styled(ImageBackground);
+export const StyledImage = styled(Image);
+export const StyledTextInput = styled(TextInput);
+export const StyledTouchableWithoutFeedback = styled(TouchableWithoutFeedback);
+==========================
+ 
+npm i babel-plugin-module-resolver
+
+
+
+
+=======================
+Layout and Flatlist
+
+
+
+========================
+Navigation
+
+npm install @react-navigation/native
+
+npm install react-native-screens
+
+
+
+MainActivity --> 
+
+import android.os.Bundle;
+
+
+ // ...
+  override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(null)
+  }
+  // ...
+
+
+
+============================================
+
+
+
+Navigation.jsx --> import { NavigationContainer } from '@react-navigation/native';
+
+const Navigation = () => {
+  return (
+    <NavigationContainer>
+        
+    </NavigationContainer>
+  )
+}
+
+export default Navigation
+
+================================================
+
+npm install @react-navigation/native-stack
+
+
+npm install @react-navigation/bottom-tabs -> tab navigation 
+
+
+
+
+
+
+====================
+AuhtStack.jsx-->
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import Login from '@screens/login/Login';
+const Stack = createNativeStackNavigator();
+
+const AuthStack = () => {
+  return (
+   <Stack.Navigator>
+    <Stack.Screen name='Login' component={Login}/>
+    {/* <Stack.Screen name='Register' component={Register}/> */}
+   </Stack.Navigator>
+  )
+}
+
+export default AuthStack
+
+=====================
+HomeStack.jsx -->
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import Homepage from '@screens/homepage/Homepage';
+const Stack = createNativeStackNavigator();
+
+const HomeStack = () => {
+  return (
+   <Stack.Navigator>
+    <Stack.Screen name='Homepage' component={Homepage}/>
+   </Stack.Navigator>
+  )
+}
+
+export default HomeStack
+
+======================
+TabStack.jsx -->import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import HomeStack from './HomeStack';
+import AuthStack from './AuthStack';
+const Tab = createBottomTabNavigator();
+
+
+const TabStack =()=>{
+    return(
+        <Tab.Navigator>
+        <Tab.Screen name="Home" component={HomeStack} />
+        <Tab.Screen name="Profile" component={ProfileStack} />
+      </Tab.Navigator>
+    )
+}
+
+export default TabStack;
+
+
+======================
+App.tsx-->import {StyleSheet, Text, View} from 'react-native';
+import React from 'react';
+import Homepage from './src/screens/homepage/Homepage';
+import {SafeAreaProvider, SafeAreaView} from 'react-native-safe-area-context';
+import Navigation from './src/stacks/Navigation';
+
+const App = () => {
+  return (
+    <SafeAreaProvider style={{flex: 1}}>
+      <SafeAreaView style={{flex: 1}} edges={['right', 'top', 'left']}>
+        <Navigation />
+      </SafeAreaView>
+    </SafeAreaProvider>
+  );
+};
+
+export default App;
+
+
+============================
+Navigation.jsx -->
+import { NavigationContainer } from '@react-navigation/native';
+import TabStack from './TabStack';
+
+
+const Navigation = () => {
+  return (
+    <NavigationContainer>
+        <TabStack/>
+    </NavigationContainer>
+  )
+}
+
+export default Navigation
+
+
+
+=======================
+HomeStack -->
+
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import Homepage from '@screens/homepage/Homepage';
+import CustomHeader from '../common/CustomHeader';
+const Stack = createNativeStackNavigator();
+
+const HomeStack = () => {
+  return (
+   <Stack.Navigator >
+    <Stack.Screen options={{header:()=><CustomHeader title="HomePage"/> }} name='Homepage' component={Homepage}/>
+   </Stack.Navigator>
+  )
+}
+
+export default HomeStack
+
+
+
+=======================
+TabStack -->import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import HomeStack from './HomeStack';
+import AuthStack from './AuthStack';
+const Tab = createBottomTabNavigator();
+
+
+const TabStack =()=>{
+    return(
+        <Tab.Navigator>
+        <Tab.Screen options={{headerShown:false}} name="Home" component={HomeStack} />
+        <Tab.Screen name="Auth" component={AuthStack} />
+      </Tab.Navigator>
+    )
+}
+
+export default TabStack;
+
+=====================
+CustomHEader-->
+import {StyledView, StyledText} from '@common/StyledComponents';
+import {useNavigation} from '@react-navigation/native';
+import {StyledTouchableOpacity} from './StyledComponents';
+
+const CustomHeader = ({title}) => {
+  const navigation = useNavigation();
+  const canGoBack = navigation.canGoBack();
+  return (
+    <StyledView
+      className={`w-full flex-row  bg-slate-500 items-center justify-center `}>
+      <StyledTouchableOpacity
+      disabled={!canGoBack}
+      onPress={
+       ()=> {
+        navigation.goBack();
+       }
+      } className='absolute left-3 top-5'>
+   {  canGoBack&&   <StyledText className="text-white text-xs ">
+          {'<- Go Back'}
+        </StyledText>}
+      </StyledTouchableOpacity>
+
+      <StyledText className="text-white font-poppi-medium text-[20px] pb-5 pt-6">
+        {title}
+      </StyledText>
+    </StyledView>
+  );
+};
+
+export default CustomHeader;
+
+
+
+===============================
+InfoCard -->import {StyleSheet, Text, View} from 'react-native';
+import React from 'react';
+import {StyledText, StyledView} from '@common/StyledComponents';
+import { StyledTouchableOpacity } from '../../../common/StyledComponents';
+import { useNavigation } from '@react-navigation/native';
+
+const InfoCard = ({cardItem}) => {
+  // console.log(cardItem);
+  const navigation = useNavigation();
+
+  return (
+    <StyledTouchableOpacity onPress={()=>{
+      navigation.navigate('DetailsPage',{
+        itemDetails: cardItem
+      })
+    }} className="w-auto  bg-white-100 shadow shadow-zinc-400 rounded-lg my-2 p-4">
+      <StyledText className="mb-2 text-lg font-semibold">
+        {cardItem.name}
+      </StyledText>
+      <StyledText className="mb-2 font-light">{cardItem.email}</StyledText>
+      <StyledText className=" text-right text-zinc-400">
+        {cardItem.company.name}
+      </StyledText>
+    </StyledTouchableOpacity>
+  );
+};
+
+export default InfoCard;
+
+
+===========================
+DetailsPage -->
+import React from 'react';
+import {View, Text} from 'react-native';
+import {StyledText, StyledView} from '@common/StyledComponents';
+
+const DetailsPage = ({route}) => {
+  const { itemDetails } = route.params;  // Veriyi route.params ile alıyoruz
+
+  return (
+    <StyledView className="p-4">
+      <StyledText className="text-2xl font-bold mb-4">{itemDetails.name}</StyledText>
+      <StyledText className="text-lg mb-2">Email: {itemDetails.email}</StyledText>
+      <StyledText className="text-lg">Company: {itemDetails.company.name}</StyledText>
+    </StyledView>
+  );
+};
+
+export default DetailsPage;
+
+
+
+
+========================
+Protected root
+
+Deeplink
+
+=============================
+npm i react-native-keyboard-aware-scroll-view
+======================
+Dimensions -ekranin olculerini goturmek ucun
+import { Dimensions } from 'react-native';
+const width = Dimensions.get("screen").width;
+  console.log(width);
+  const height = Dimensions.get("screen").height;
+  console.log(height)
+
+
+======================
+import { Platform } from 'react-native' -ferqli cihazlara uygun kod yazmaq ucun;
+
+=========================
+Permissions - icazeler
+=================
+mmkv-localstoragede data saxlamaq ucun istifade olunur;butun componentlere oturmek olur
+
+MMKVStorage.js->
+import { MMKV } from 'react-native-mmkv'
+
+export const storage = new MMKV()
+
+

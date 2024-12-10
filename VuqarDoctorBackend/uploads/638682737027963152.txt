@@ -1,0 +1,15 @@
+npm i -g create-react-app
+
+
+npx create-react-app my-project
+
+npm i express cors body-parser
+
+npm install next
+
+npm run dev
+
+
+
+
+

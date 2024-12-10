@@ -1,0 +1,61 @@
+client side - 1 html sehifesi acilir ve click ve s olarak eyni sehifede qalir (js vasitesile deyisiklik)
+server side - html sehifesini serverden teleb edir.sehifler arasinde kecid olur.
+
+
+routes
+
+next her ikisi ile isleye bilir.Ikisini de combinasiya edib isletmek olur.
+
+
+Binagadi District Court
+2020 January - 2020 October
+
+
+
+
+
+C#
+JavaScript
+C++
+Python
+SQL
+HTML
+CSS
+React js
+React Native
+Node.js
+Next.js
+WPF
+WinForms
+EF Core
+Onion Architecture
+Microservice Architecture
+Monolithic Architecture
+Rest API
+Design Patterns(CQRS,Options,Adapter..)
+ORM
+.NET
+Microsoft VS Code
+Microsoft VS
+Microsoft Word
+Microsoft Excel
+Google ADS
+GitHub
+
+https://www.youtube.com/watch?v=gsb3s0D2i74
+
+
+boss.az:587331
+hello.job
+eJob.az
+vakansim
+smartJob
+
+https://github.com/huseynmammadov000
+
+2017-2023-cü illərdə Bakı Dövlət Universitetinin hüquq fakültəsinin hüquqşünaslıq ixtisası üzrə təhsil almışam.2018-2020-ci illərdə hərbi xidmətdə olmuşam.2022-ci ildən bəri Step IT Computer Academy-də proqramlaşdırma üzrə təhsil alıram.
+
+2020 yanvar ve oktabr ayları  arasında Binəqədi Rayon Məhkəməsində təcrübəçi kimi işləmişəm.
+2022-ci ilin noyabrından etibaren indiye kimi freelancer olaraq Google Ads ilə reklamların yerləşdirilməsi ve idare olunması ilə məşğulam.
+
+0709709959

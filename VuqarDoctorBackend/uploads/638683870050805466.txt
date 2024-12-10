@@ -1,0 +1,52 @@
+layout nedir-meselen tablardaki adlari layout vasitesile dinamik ede bilirik.Biz layouta hansi 
+sehifeni otururukse o sehifeni wrap edir etrafinde komponent oturur.Sehifenin structurunu mueyyen ede bilirik.
+
+
+Server side-Serverden tebel edirikki hansisa sehifenin html saytini  gonder.Sehifeler arasinda kecid.app folderinin daxilindekiler default olaraq server sidedir
+
+client side-(React) burada sehifede ne ise uzerine clickliyende basqa sehifeye getmirik.Biz bir html sehifede qaliriq.
+js vasitesile deyiwiklik edilir.
+
+
+
+
+
+
+
+////////////////////////
+Search Engine Optimization
+
+
+Axtaris zamani saytimizin cixmasi ucun
+
+Neler lazimdir?
+1.semantiq taglardan istifade etmek,sekillerde alt taginden istifade etmek.ulden istifade etmek.
+2.headerlerden istifade etmek - h1,h2
+
+metadata (dinamik ve static)
+
+
+robots.js
+robots.txt
+
+
+//////////////////////////
+
+Hosting
+
+2 cur hosting etmek olar.
+1.Dedicated server-resourceleri ozumuz secmeliyik.Operating system ve s ozumuz secmeliyik.Her seyi ozumuz qurawdirmaliyq.
+2.WPS (shared) -resouceleri ozu mueyyen paketler kimi verir.Control paneli var bununlar idare edirik ve daha ucuz daha rahatdir.
+
+
+Vercel -front end projectleri hosting etmek ucun.
+
+/////////////////////////
+
+NExt globalization
+
+Projectin dilini deyistirmek ucun -> next intl
+
+
+
+///////////////////////////////////////
