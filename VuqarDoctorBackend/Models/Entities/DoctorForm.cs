@@ -5,9 +5,9 @@ namespace VuqarDoctorBackend.Models.Entities
     public class DoctorForm
     {
         public int Id { get; set; }
-        //public DateTime VisitDate { get; set; }
+        public DateTime VisitDate { get; set; }
         public string PatientName { get; set; } = null!;
-        //public int PatientAge { get; set; }
+        public double Amount { get; set; } = 0;
 
         public string Complaint { get; set; } = null!;
 
