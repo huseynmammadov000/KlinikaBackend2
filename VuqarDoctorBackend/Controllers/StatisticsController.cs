@@ -8,7 +8,7 @@ namespace VuqarDoctorBackend.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
-[Authorize]
+//[Authorize]
 public class StatisticsController(IStatisticsService statisticsService) : ControllerBase
 {
     private readonly IStatisticsService _statisticsService = statisticsService;
@@ -24,6 +24,14 @@ public class StatisticsController(IStatisticsService statisticsService) : Contro
 
         return Ok();
     }
+
+    [HttpGet("is-password")]
+    public async Task<IActionResult> IsPassword()
+    {
+        var result  =await _statisticsService.IsPassword();
+        return Ok(result);
+    }
+
 
     [HttpPut("set-statistics-password")]
     public async Task<IActionResult> SetStatisticsPassword([FromBody] SetStatisticsPasswordRequest request)

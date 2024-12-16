@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using VuqarDoctorBackend.Data;
 using VuqarDoctorBackend.Models.DTOs.Pagination;
 using VuqarDoctorBackend.Models.DTOs.Statistics;
@@ -35,7 +36,16 @@ public class StatisticsService(CRMDbContext context, IDoctorProvider doctorProvi
         }
     }
 
-    public async Task<bool> SetStatisticsPasswordAsync(SetStatisticsPasswordRequest request)
+	public async Task<bool> IsPassword()
+	{
+		var doctorId = _doctorProvider.GetDoctorId();
+		var doctor = await _context.Users.FirstOrDefaultAsync(d => d.Id == doctorId);
+		if (doctor == null) return false;
+        if (doctor.StatisticsPassword.IsNullOrEmpty()) return true;
+        else return false;
+	}
+
+	public async Task<bool> SetStatisticsPasswordAsync(SetStatisticsPasswordRequest request)
     {
         try
         {
@@ -239,4 +249,6 @@ public class StatisticsService(CRMDbContext context, IDoctorProvider doctorProvi
             TotalPrice = totalPrice
         };
     }
+
+	
 }

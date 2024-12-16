@@ -12,7 +12,7 @@ public interface IStatisticsService
     Task<AppealStatisticsDto> GetPatientsComeFromAsync(StatisticsFilterDto filter);
     Task<List<HospitalAppointmentPriceDto>> GetHospitalPricesAsync(StatisticsFilterDto filter);
     Task<PaginatedListDto<AppointmentPriceDto>> GetStatisticsAppointmentsWithPricesAsync(StatisticsFilterDto filter, PaginationRequest request);
-
+    Task<bool> IsPassword();
     Task<GetHospitalStatisticsResponse> GetHospitalStatistics(int id);
 
 }
