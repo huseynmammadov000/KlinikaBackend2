@@ -21,6 +21,7 @@ public class GetTreatmentByIdResponse
     public int? Tekar { get; set; }
     public int? Tens { get; set; }
     public int? FMS { get; set; }
+    public int? UST { get; set; }
     public int? Traksiya { get; set; }
     public int? ZerbeDalga { get; set; }
     public int? IqlaTerapiya { get; set; }

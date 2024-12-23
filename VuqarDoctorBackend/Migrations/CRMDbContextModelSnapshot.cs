@@ -1049,6 +1049,9 @@ namespace VuqarDoctorBackend.Migrations
                     b.Property<int?>("Traksiya")
                         .HasColumnType("int");
 
+                    b.Property<int?>("UST")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("UpdatedTime")
                         .HasColumnType("datetime2");
 

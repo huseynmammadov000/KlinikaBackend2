@@ -80,6 +80,7 @@ public class TreatmentService(CRMDbContext context, IDoctorProvider doctorProvid
 			Tekar = treatment.Tekar,
 			Traksiya = treatment.Traksiya,
 			FMS = treatment.FMS,
+			UST = treatment.UST,
 			IqlaTerapiya = treatment.IqlaTerapiya,
 			IsSkolioz = treatment.IsSkolioz,
 			Kayro = treatment.Kayro,
@@ -206,6 +207,7 @@ public class TreatmentService(CRMDbContext context, IDoctorProvider doctorProvid
 				KifotukDurus = request.KifotukDurus,
 				CobbDegree = request.CobbDegree,
 				FMS = request.FMS,
+				UST = request.UST,
 				IqlaTerapiya = request.IqlaTerapiya,
 				Traksiya = request.Traksiya,
 				IsSkolioz = request.IsSkolioz,
@@ -409,7 +411,8 @@ public class TreatmentService(CRMDbContext context, IDoctorProvider doctorProvid
 		treatment.ColeDogru = request.ColeDogru;
 		treatment.CobbDegree = request.CobbDegree;
 		treatment.FMS = request.FMS;
-		treatment.IqlaTerapiya = request.IqlaTerapiya;
+		treatment.UST = request.UST;
+        treatment.IqlaTerapiya = request.IqlaTerapiya;
 		treatment.Traksiya = request.Traksiya;
 		treatment.IsSkolioz = request.IsSkolioz;
 		treatment.Kayro = request.Kayro;

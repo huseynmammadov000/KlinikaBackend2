@@ -16,6 +16,7 @@ public class Treatment : BaseEntity
     public int? Tekar { get; set; } = 0;
     public int? Tens { get; set; } = 0;
     public int? FMS { get; set; } = 0;
+    public int? UST { get; set; } = 0;
     public int? Traksiya { get; set; } = 0;
     public int? ZerbeDalga { get; set; } = 0;
     public int? IqlaTerapiya { get; set; } = 0;
