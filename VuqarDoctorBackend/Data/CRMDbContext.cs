@@ -16,6 +16,7 @@ public class CRMDbContext(DbContextOptions options) : IdentityDbContext<Doctor>(
     public DbSet<Hospital> Hospitals { get; set; }
     public DbSet<Medicine> Medicines { get; set; }
     public DbSet<MedicineTreatment> MedicineTreatments { get; set; }
+    public DbSet<ReabitoloqTreatment> ReabitoloqTreatments { get; set; }
     public DbSet<Patient> Patients { get; set; }
     public DbSet<Service> Services { get; set; }
     public DbSet<Category> Categories { get; set; }
@@ -38,7 +39,10 @@ public class CRMDbContext(DbContextOptions options) : IdentityDbContext<Doctor>(
         builder.Entity<IdentityRoleClaim<string>>().ToTable("RoleClaims");
         builder.Entity<IdentityUserToken<string>>().ToTable("UserTokens");
 
-        builder.Entity<Appointment>()
+		builder.Entity<ReabitoloqTreatment>()
+	.HasKey(rt => new { rt.ReabitoloqId, rt.TreatmentId }); 
+
+		builder.Entity<Appointment>()
             .HasOne(a => a.Patient)
             .WithMany(p => p.Appointments)
             .HasForeignKey(a => a.PatientId)
@@ -79,12 +83,12 @@ public class CRMDbContext(DbContextOptions options) : IdentityDbContext<Doctor>(
             entity.HasOne(t => t.Category)
                   .WithMany()
                   .HasForeignKey(t => t.CategoryId)
-                  .OnDelete(DeleteBehavior.SetNull); // Nullable Foreign Key desteği
+                  .OnDelete(DeleteBehavior.SetNull);
 
-            entity.HasMany(t => t.MedicineTreatments)
-                  .WithOne(mt => mt.Treatment)
-                  .HasForeignKey(mt => mt.TreatmentId)
-                  .OnDelete(DeleteBehavior.Cascade); // İlişkiyi kontrol et
+            entity.HasMany(t => t.ReabitoloqTreatments)
+                  .WithOne(rt => rt.Treatment)
+                  .HasForeignKey(rt => rt.TreatmentId)
+                  .OnDelete(DeleteBehavior.Cascade); 
         });
 
         builder.Entity<Treatment>()
@@ -189,12 +193,22 @@ public class CRMDbContext(DbContextOptions options) : IdentityDbContext<Doctor>(
             .WithMany(m => m.MedicineTreatments)
             .HasForeignKey(mt => mt.MedicineId);
 
-        builder.Entity<MedicineTreatment>()
+        builder.Entity<ReabitoloqTreatment>()
             .HasOne(mt => mt.Treatment)
-            .WithMany(t => t.MedicineTreatments)
+            .WithMany(t => t.ReabitoloqTreatments)
             .HasForeignKey(mt => mt.TreatmentId);
 
-        builder.Entity<DiagnoseTreatment>()
+		builder.Entity<ReabitoloqTreatment>()
+	.HasOne(rt => rt.Reabitoloq)
+	.WithMany(r => r.ReabitoloqTreatments)
+	.HasForeignKey(rt => rt.ReabitoloqId);
+
+		builder.Entity<ReabitoloqTreatment>()
+			.HasOne(rt => rt.Treatment)
+			.WithMany(t => t.ReabitoloqTreatments)
+			.HasForeignKey(rt => rt.TreatmentId);
+
+		builder.Entity<DiagnoseTreatment>()
             .HasKey(dt => new { dt.DiagnoseId, dt.TreatmentId });
 
         builder.Entity<DiagnoseTreatment>()

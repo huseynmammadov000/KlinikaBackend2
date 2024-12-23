@@ -27,13 +27,16 @@ public class UpdateTreatmentRequest
     public int HospitalId { get; set; }
     public List<int> ServiceIds { get; set; } = [];
     public List<int>? DiagnoseIds { get; set; } = [];
-    public List<int>? MedicineIds { get; set; } = [];
+    //public List<int>? MedicineIds { get; set; } = [];
+	public List<int>? ReabitoloqIds { get; set; } = [];
     public List<TreatmentFormContentDto> TreatmentForms { get; set; } = [];
     public List<string>? DocumentUrls { get; set; } = [];
 
 	public DateTime? Date { get; set; }
-	public string? Time { get; set; }	
+	public string? Hour { get; set; }
+	public string? Minute { get; set; }
 	public float Amount { get; set; } = 0;
+	public float RemainingAmount { get; set; } = 0;
 
 	public string Complaint { get; set; } = null!;
 

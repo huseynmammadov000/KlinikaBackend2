@@ -24,8 +24,9 @@ public class Treatment : BaseEntity
     public int PatientId { get; set; }
     public virtual Patient Patient { get; set; } = null!;
     public DateTime? Date { get; set; }
-	public string? Time { get; set; }
-    public int? CategoryId { get; set; }
+	public string? Hour { get; set; }
+	public string? Minute { get; set; }
+	public int? CategoryId { get; set; }
     public virtual Category? Category { get; set; }
     public string DoctorId { get; set; } = null!;
     public virtual Doctor Doctor { get; set; } = null!;
@@ -33,14 +34,15 @@ public class Treatment : BaseEntity
     public virtual Hospital Hospital { get; set; } = null!;
     public virtual List<Document> Documents { get; set; } = [];
     public virtual List<ServiceTreatment>? ServiceTreatments { get; set; }
-    public virtual List<MedicineTreatment>? MedicineTreatments { get; set; } = [];
+    //public virtual List<MedicineTreatment>? MedicineTreatments { get; set; } = [];
     public virtual List<DiagnoseTreatment> DiagnoseTreatments { get; set; } = [];
     public virtual List<TreatmentFormContent>? TreatmentFormContents { get; set; } = [];
+	public virtual List<ReabitoloqTreatment>? ReabitoloqTreatments { get; set; } = [];
 
 
 	public string PatientName { get; set; } = null!;
 	public float Amount { get; set; } = 0;
-
+	public float RemainingAmount { get; set; } = 0;
 	public string Complaint { get; set; } = null!;
 
 	public int PainLevel { get; set; }

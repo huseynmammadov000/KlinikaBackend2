@@ -769,6 +769,21 @@ namespace VuqarDoctorBackend.Migrations
                     b.ToTable("Reabitoloqs");
                 });
 
+            modelBuilder.Entity("VuqarDoctorBackend.Models.Entities.ReabitoloqTreatment", b =>
+                {
+                    b.Property<int>("ReabitoloqId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TreatmentId")
+                        .HasColumnType("int");
+
+                    b.HasKey("ReabitoloqId", "TreatmentId");
+
+                    b.HasIndex("TreatmentId");
+
+                    b.ToTable("ReabitoloqTreatments");
+                });
+
             modelBuilder.Entity("VuqarDoctorBackend.Models.Entities.Service", b =>
                 {
                     b.Property<int>("Id")
@@ -895,6 +910,9 @@ namespace VuqarDoctorBackend.Migrations
                     b.Property<int>("HospitalId")
                         .HasColumnType("int");
 
+                    b.Property<string>("Hour")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("HowLongPainLast")
                         .HasColumnType("nvarchar(max)");
 
@@ -955,6 +973,9 @@ namespace VuqarDoctorBackend.Migrations
                     b.Property<string>("MedicineIntake")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Minute")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool>("Neck")
                         .HasColumnType("bit");
 
@@ -976,6 +997,9 @@ namespace VuqarDoctorBackend.Migrations
 
                     b.Property<int?>("Reabilitasiya")
                         .HasColumnType("int");
+
+                    b.Property<float>("RemainingAmount")
+                        .HasColumnType("real");
 
                     b.Property<bool>("RightEar")
                         .HasColumnType("bit");
@@ -1021,9 +1045,6 @@ namespace VuqarDoctorBackend.Migrations
 
                     b.Property<int?>("Tens")
                         .HasColumnType("int");
-
-                    b.Property<string>("Time")
-                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int?>("Traksiya")
                         .HasColumnType("int");
@@ -1334,7 +1355,7 @@ namespace VuqarDoctorBackend.Migrations
                         .IsRequired();
 
                     b.HasOne("VuqarDoctorBackend.Models.Entities.Treatment", "Treatment")
-                        .WithMany("MedicineTreatments")
+                        .WithMany()
                         .HasForeignKey("TreatmentId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -1372,6 +1393,25 @@ namespace VuqarDoctorBackend.Migrations
                         .IsRequired();
 
                     b.Navigation("Doctor");
+                });
+
+            modelBuilder.Entity("VuqarDoctorBackend.Models.Entities.ReabitoloqTreatment", b =>
+                {
+                    b.HasOne("VuqarDoctorBackend.Models.Entities.Reabitoloq", "Reabitoloq")
+                        .WithMany("ReabitoloqTreatments")
+                        .HasForeignKey("ReabitoloqId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("VuqarDoctorBackend.Models.Entities.Treatment", "Treatment")
+                        .WithMany("ReabitoloqTreatments")
+                        .HasForeignKey("TreatmentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Reabitoloq");
+
+                    b.Navigation("Treatment");
                 });
 
             modelBuilder.Entity("VuqarDoctorBackend.Models.Entities.Service", b =>
@@ -1561,6 +1601,8 @@ namespace VuqarDoctorBackend.Migrations
             modelBuilder.Entity("VuqarDoctorBackend.Models.Entities.Reabitoloq", b =>
                 {
                     b.Navigation("Appointments");
+
+                    b.Navigation("ReabitoloqTreatments");
                 });
 
             modelBuilder.Entity("VuqarDoctorBackend.Models.Entities.Service", b =>
@@ -1576,7 +1618,7 @@ namespace VuqarDoctorBackend.Migrations
 
                     b.Navigation("Documents");
 
-                    b.Navigation("MedicineTreatments");
+                    b.Navigation("ReabitoloqTreatments");
 
                     b.Navigation("ServiceTreatments");
 

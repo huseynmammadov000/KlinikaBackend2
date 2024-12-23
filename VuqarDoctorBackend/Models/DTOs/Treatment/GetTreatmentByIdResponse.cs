@@ -1,5 +1,6 @@
 ﻿using VuqarDoctorBackend.Models.DTOs.Diagnose;
 using VuqarDoctorBackend.Models.DTOs.Medicine;
+using VuqarDoctorBackend.Models.DTOs.Reabitoloq;
 using VuqarDoctorBackend.Models.DTOs.Service;
 using VuqarDoctorBackend.Models.DTOs.TreatmentForm;
 
@@ -34,14 +35,17 @@ public class GetTreatmentByIdResponse
     public string? HospitalName { get; set; }
     public List<GetServicesResponse> Services { get; set; } = [];
     public List<GetDiagnosesResponse> Diagnoses { get; set; } = [];
-    public List<GetMedicinesResponse> Medicines { get; set; } = [];
+    //public List<GetMedicinesResponse> Medicines { get; set; } = [];
+	public List<GetReabitoloqsResponse> Reabitoloqs { get; set; } = [];
     public List<TreatmentFormDto> TreatmentForms { get; set; } = [];
     public List<string>? DocumentUrls { get; set; } = [];
 
 
 	public DateTime? Date { get; set; }
-	public string? Time { get; set; }
+	public string? Hour { get; set; }
+	public string? Minute { get; set; }
 	public float Amount { get; set; } = 0;
+	public float RemainingAmount { get; set; } = 0;
 
 	public string Complaint { get; set; } = null!;
 

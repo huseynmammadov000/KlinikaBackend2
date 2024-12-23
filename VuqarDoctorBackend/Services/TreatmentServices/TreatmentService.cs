@@ -4,6 +4,7 @@ using VuqarDoctorBackend.Data;
 using VuqarDoctorBackend.Models.DTOs.Diagnose;
 using VuqarDoctorBackend.Models.DTOs.Medicine;
 using VuqarDoctorBackend.Models.DTOs.Pagination;
+using VuqarDoctorBackend.Models.DTOs.Reabitoloq;
 using VuqarDoctorBackend.Models.DTOs.Service;
 using VuqarDoctorBackend.Models.DTOs.Treatment;
 using VuqarDoctorBackend.Models.DTOs.TreatmentForm;
@@ -24,7 +25,7 @@ public class TreatmentService(CRMDbContext context, IDoctorProvider doctorProvid
 			.Where(t => t.DoctorId == doctorId)
 			.Include(t => t.ServiceTreatments)!.ThenInclude(st => st.Service)
 			.Include(t => t.DiagnoseTreatments).ThenInclude(dt => dt.Diagnose)
-			.Include(t => t.MedicineTreatments).ThenInclude(mt => mt.Medicine)
+			.Include(t => t.ReabitoloqTreatments).ThenInclude(rt => rt.Reabitoloq)
 			.Include(t => t.Patient)
 			.AsQueryable();
 
@@ -39,7 +40,8 @@ public class TreatmentService(CRMDbContext context, IDoctorProvider doctorProvid
 			Id = t.Id,
 			PatientName = $"{t.Patient.FullName}",
 			Date = t.Date,
-			Time = t.Time,
+			Hour = t.Hour,
+			Minute = t.Minute,
 			ServiceNames = t.ServiceTreatments!.Select(st => st.Service.Name).ToList(),
 			DiagnoseNames = t.DiagnoseTreatments.Select(dt => dt.Diagnose.Name).ToList()
 		}).ToList();
@@ -59,7 +61,7 @@ public class TreatmentService(CRMDbContext context, IDoctorProvider doctorProvid
 			.Include(t => t.Category)
 			.Include(t => t.ServiceTreatments)!.ThenInclude(st => st.Service)
 			.Include(t => t.DiagnoseTreatments).ThenInclude(dt => dt.Diagnose)
-			.Include(t => t.MedicineTreatments).ThenInclude(mt => mt.Medicine)
+			.Include(t => t.ReabitoloqTreatments).ThenInclude(rt => rt.Reabitoloq)
 			.Include(t => t.TreatmentFormContents)!.ThenInclude(tfc => tfc.TreatmentForm)
 			.Include(t => t.Documents)
 			.Include(t => t.Patient)
@@ -96,9 +98,11 @@ public class TreatmentService(CRMDbContext context, IDoctorProvider doctorProvid
 			HospitalName = treatment.Hospital.Name,
 			CategoryId = treatment.CategoryId,
 			CategoryName = treatment.Category?.Name,
-			Time = treatment.Time,
+			Hour = treatment.Hour,
+			Minute = treatment.Minute,
 			Date = treatment.Date,
 			Amount = treatment.Amount,
+			RemainingAmount = treatment.RemainingAmount,
 
 			Complaint = treatment.Complaint,
 			PainLevel = treatment.PainLevel,
@@ -157,10 +161,10 @@ public class TreatmentService(CRMDbContext context, IDoctorProvider doctorProvid
 				Id = dt.DiagnoseId,
 				Name = dt.Diagnose.Name
 			}).ToList(),
-			Medicines = treatment.MedicineTreatments.Select(mt => new GetMedicinesResponse
+			Reabitoloqs = treatment.ReabitoloqTreatments.Select(rt => new GetReabitoloqsResponse
 			{
-				Id = mt.MedicineId,
-				Name = mt.Medicine.Name
+				Id = rt.ReabitoloqId,
+				Name = rt.Reabitoloq.Name
 			}).ToList(),
 			TreatmentForms = treatment.TreatmentFormContents!.Select(tfc => new TreatmentFormDto
 			{
@@ -260,8 +264,10 @@ public class TreatmentService(CRMDbContext context, IDoctorProvider doctorProvid
 
 				DoctorId = doctorId,
 				Date = request.Date,
-				Time = request.Time,
+				Hour = request.Hour,
+				Minute = request.Minute,
 				Amount = request.Amount,
+				RemainingAmount = request.RemainingAmount,
 			};
 
 			if (request.CategoryId != null && request.ServicesId.Any())
@@ -311,21 +317,21 @@ public class TreatmentService(CRMDbContext context, IDoctorProvider doctorProvid
 			}
 
 			// Medicines
-			if (request.MedicineIds != null && request.MedicineIds.Any())
+			if (request.ReabitoloqIds != null && request.ReabitoloqIds.Any())
 			{
-				var medicines = await _context.Medicines
-					.Where(m => request.MedicineIds.Contains(m.Id))
+				var reabitoloqs = await _context.Reabitoloqs
+					.Where(r => request.ReabitoloqIds.Contains(r.Id))
 					.ToListAsync();
 
-				foreach (var medicine in medicines)
+				foreach (var reabitoloq in reabitoloqs)
 				{
-					var medicineTreatment = new MedicineTreatment
+					var reabitoloqTreatment = new ReabitoloqTreatment
 					{
-						MedicineId = medicine.Id,
+						ReabitoloqId = reabitoloq.Id,
 						Treatment = treatment
 					};
-					_context.MedicineTreatments.Add(medicineTreatment);
-					treatment.MedicineTreatments.Add(medicineTreatment);
+					_context.ReabitoloqTreatments.Add(reabitoloqTreatment);
+					treatment.ReabitoloqTreatments.Add(reabitoloqTreatment);
 				}
 			}
 
@@ -383,7 +389,7 @@ public class TreatmentService(CRMDbContext context, IDoctorProvider doctorProvid
 			.Where(t => t.Id == id && t.DoctorId == doctorId)
 			.Include(t => t.ServiceTreatments)
 			.Include(t => t.DiagnoseTreatments)
-			.Include(t => t.MedicineTreatments)
+			.Include(t => t.ReabitoloqTreatments)
 			.Include(t => t.TreatmentFormContents)
 			.Include(t => t.Documents)
 			.FirstOrDefaultAsync();
@@ -411,10 +417,11 @@ public class TreatmentService(CRMDbContext context, IDoctorProvider doctorProvid
 		treatment.PatientId = request.PatientId;
 		treatment.HospitalId = request.HospitalId;
 		treatment.Date = request.Date;
-		treatment.Time = request.Time;
+		treatment.Hour = request.Hour;
+		treatment.Minute = request.Minute;
 		treatment.PatientName = request.PatientName;
 		treatment.Amount = request.Amount;
-
+		treatment.RemainingAmount = request.RemainingAmount;
 
 		treatment.Complaint = request.Complaint;
 		treatment.PainLevel = request.PainLevel;
@@ -523,27 +530,27 @@ public class TreatmentService(CRMDbContext context, IDoctorProvider doctorProvid
 		}
 
 		// Update MedicineTreatments
-		var existingMedicineIds = treatment.MedicineTreatments.Select(mt => mt.MedicineId).ToList();
-		var newMedicineIds = request.MedicineIds.Except(existingMedicineIds).ToList();
-		var removedMedicineIds = existingMedicineIds.Except(request.MedicineIds).ToList();
+		var existingReabitoloqIds = treatment.ReabitoloqTreatments.Select(rt => rt.ReabitoloqId).ToList();
+		var newReabitoloqIds = request.ReabitoloqIds.Except(existingReabitoloqIds).ToList();
+		var removedReabitloqIds = existingReabitoloqIds.Except(request.ReabitoloqIds).ToList();
 
-		foreach (var medicineId in removedMedicineIds)
+		foreach (var reabitoloqId in removedReabitloqIds)
 		{
-			var medicineTreatment = treatment.MedicineTreatments.FirstOrDefault(mt => mt.MedicineId == medicineId);
-			if (medicineTreatment != null)
+			var reabitoloqTreatment = treatment.ReabitoloqTreatments.FirstOrDefault(rt => rt.ReabitoloqId == reabitoloqId);
+			if (reabitoloqTreatment != null)
 			{
-				_context.MedicineTreatments.Remove(medicineTreatment);
+				_context.ReabitoloqTreatments.Remove(reabitoloqTreatment);
 			}
 		}
 
-		foreach (var medicineId in newMedicineIds)
+		foreach (var reabitoloqId in newReabitoloqIds)
 		{
-			var medicineTreatment = new MedicineTreatment
+			var reabitoloqTreatment = new ReabitoloqTreatment
 			{
-				MedicineId = medicineId,
+				ReabitoloqId = reabitoloqId,
 				TreatmentId = treatment.Id
 			};
-			_context.MedicineTreatments.Add(medicineTreatment);
+			_context.ReabitoloqTreatments.Add(reabitoloqTreatment);
 		}
 
 		// Update TreatmentFormContents
