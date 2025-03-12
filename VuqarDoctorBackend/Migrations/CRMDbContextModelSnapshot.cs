@@ -388,167 +388,6 @@ namespace VuqarDoctorBackend.Migrations
                     b.ToTable("Doctors", (string)null);
                 });
 
-            modelBuilder.Entity("VuqarDoctorBackend.Models.Entities.DoctorForm", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<double>("Amount")
-                        .HasColumnType("float");
-
-                    b.Property<bool>("Back")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("BloddPressure")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("Chin")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("Coccyx")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("Complaint")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("DoctorId")
-                        .HasColumnType("nvarchar(450)");
-
-                    b.Property<bool>("HasAllergy")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("HasDiabetes")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("HasInfection")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("HasTrauma")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("HowLongPainLast")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool>("IsAkut")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("IsBatma")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("IsKut")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("IsXroniki")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("IsYanma")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("IsZonklayici")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("LeftEar")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("LeftElbow")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("LeftHeel")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("LeftHip")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("LeftKnee")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("LeftShoulder")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("LeftWrist")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("MedicineIntake")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool>("Neck")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("OldDisease")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("PainFactors")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("PainLevel")
-                        .HasColumnType("int");
-
-                    b.Property<int>("PatientId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("PatientName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool>("RightEar")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("RightElbow")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("RightHeel")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("RightHip")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("RightKnee")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("RightShoulder")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("RightWrist")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("Spine")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("SpreadingAreasPain")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTime>("VisitDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<bool>("VitaminD")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("Waist")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("WhenDidItStart")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("WhenPainOccurs")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("painRelievingFactors")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("DoctorId");
-
-                    b.HasIndex("PatientId")
-                        .IsUnique();
-
-                    b.ToTable("DoctorForms");
-                });
-
             modelBuilder.Entity("VuqarDoctorBackend.Models.Entities.Document", b =>
                 {
                     b.Property<int>("Id")
@@ -851,16 +690,238 @@ namespace VuqarDoctorBackend.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<bool>("AchillesHipo")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("AchillesHipr")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("AchillesL")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("AchillesN")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("AchillesR")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("AdamTestMinus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("AdamTestPlus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("AdhesivkapsulitL")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("AdhesivkapsulitMinus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("AdhesivkapsulitPlus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("AdhesivkapsulitR")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("AdsonsL")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("AdsonsMinus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("AdsonsPlus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("AdsonsR")
+                        .HasColumnType("bit");
+
                     b.Property<float>("Amount")
                         .HasColumnType("real");
 
+                    b.Property<bool>("AntDrawL")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("AntDrawMinus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("AntDrawPlus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("AntDrawR")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("BabinskiL")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("BabinskiMinus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("BabinskiPlus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("BabinskiR")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("Back")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Biceps0")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Biceps1")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Biceps2")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Biceps3")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Biceps4")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Biceps5")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("BicepsHipo")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("BicepsHipr")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("BicepsL")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("BicepsN")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("BicepsR")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("BilekEkst0")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("BilekEkst1")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("BilekEkst2")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("BilekEkst3")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("BilekEkst4")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("BilekEkst5")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("BilekFlek0")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("BilekFlek1")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("BilekFlek2")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("BilekFlek3")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("BilekFlek4")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("BilekFlek5")
                         .HasColumnType("bit");
 
                     b.Property<bool>("BloddPressure")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("BrachioradialisHipo")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("BrachioradialisHipr")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("BrachioradialisL")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("BrachioradialisN")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("BrachioradialisR")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("BraggradL")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("BraggradMinus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("BraggradPlus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("BraggradR")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("BursitL")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("BursitMinus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("BursitPlus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("BursitR")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("C")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("C4Hipo")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("C4Hipr")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("C4N")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("C5Hipo")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("C5Hipr")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("C5N")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("C6Hipo")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("C6Hipr")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("C6N")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("C7Hipo")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("C7Hipr")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("C7N")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("C8Hipo")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("C8Hipr")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("C8N")
                         .HasColumnType("bit");
 
                     b.Property<int?>("CategoryId")
@@ -888,12 +949,162 @@ namespace VuqarDoctorBackend.Migrations
                     b.Property<DateTime?>("Date")
                         .HasColumnType("datetime2");
 
+                    b.Property<bool>("Deltoid0")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Deltoid1")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Deltoid2")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Deltoid3")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Deltoid4")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Deltoid5")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("DistraksiyonL")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("DistraksiyonLDiz")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("DistraksiyonMinus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("DistraksiyonMinusDiz")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("DistraksiyonPlus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("DistraksiyonPlusDiz")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("DistraksiyonR")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("DistraksiyonRDiz")
+                        .HasColumnType("bit");
+
                     b.Property<string>("DoctorId")
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<bool>("EHallucis0")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("EHallucis1")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("EHallucis2")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("EHallucis3")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("EHallucis4")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("EHallucis5")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Ekstansiyon225Empty")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Ekstansiyon225Pain")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Ekstansiyon225Pull")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Ekstansiyon60Empty")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Ekstansiyon60Pain")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Ekstansiyon60Pull")
+                        .HasColumnType("bit");
+
                     b.Property<int?>("FMS")
                         .HasColumnType("int");
+
+                    b.Property<bool>("FabrePatrickL")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("FabrePatrickMinus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("FabrePatrickPlus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("FabrePatrickR")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Fleksiyon260Empty")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Fleksiyon260Pain")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Fleksiyon260Pull")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Fleksiyon50Empty")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Fleksiyon50Pain")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Fleksiyon50Pull")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("GastroSoleus0")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("GastroSoleus1")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("GastroSoleus2")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("GastroSoleus3")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("GastroSoleus4")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("GastroSoleus5")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("GozHrkMinus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("GozHrkPlus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Hamstrings0")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Hamstrings1")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Hamstrings2")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Hamstrings3")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Hamstrings4")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Hamstrings5")
+                        .HasColumnType("bit");
 
                     b.Property<bool>("HasAllergy")
                         .HasColumnType("bit");
@@ -905,6 +1116,18 @@ namespace VuqarDoctorBackend.Migrations
                         .HasColumnType("bit");
 
                     b.Property<bool>("HasTrauma")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("HoffmanL")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("HoffmanMinus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("HoffmanPlus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("HoffmanR")
                         .HasColumnType("bit");
 
                     b.Property<int>("HospitalId")
@@ -949,6 +1172,117 @@ namespace VuqarDoctorBackend.Migrations
                     b.Property<bool>("KifotukDurus")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("KlonusL")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("KlonusMinus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("KlonusPlus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("KlonusR")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("KompresyonL")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("KompresyonLDiz")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("KompresyonMinus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("KompresyonMinusDiz")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("KompresyonPlus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("KompresyonPlusDiz")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("KompresyonR")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("KompresyonRDiz")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("L1Hipo")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("L1Hipr")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("L1N")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("L2Hipo")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("L2Hipr")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("L2N")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("L3Hipo")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("L3Hipr")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("L3N")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("L4Hipo")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("L4Hipr")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("L4N")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("L5Hipo")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("L5Hipr")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("L5N")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("LasequeL")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("LasequeMinus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("LasequePlus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("LasequeR")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("LastStabiliteL")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("LastStabiliteMinus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("LastStabilitePlus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("LastStabiliteR")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("LaterapiFlekMinus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("LaterapiFlekPlus")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("LeftEar")
                         .HasColumnType("bit");
 
@@ -970,16 +1304,74 @@ namespace VuqarDoctorBackend.Migrations
                     b.Property<bool>("LeftWrist")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("MedStabiliteL")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("MedStabiliteMinus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("MedStabilitePlus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("MedStabiliteR")
+                        .HasColumnType("bit");
+
                     b.Property<string>("MedicineIntake")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Minute")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("NachlasL")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("NachlasMinus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("NachlasPlus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("NachlasR")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("Neck")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("ODonoghuesL")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("ODonoghuesMinus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("ODonoghuesPlus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("ODonoghuesR")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("OcculomotorMinus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("OcculomotorPlus")
+                        .HasColumnType("bit");
+
                     b.Property<string>("OldDisease")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("OmuzDepresyonL")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("OmuzDepresyonMinus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("OmuzDepresyonPlus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("OmuzDepresyonR")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Organs")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("PainFactors")
@@ -988,6 +1380,51 @@ namespace VuqarDoctorBackend.Migrations
                     b.Property<int>("PainLevel")
                         .HasColumnType("int");
 
+                    b.Property<bool>("ParmAbd0")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("ParmAbd1")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("ParmAbd2")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("ParmAbd3")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("ParmAbd4")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("ParmAbd5")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("ParmakUcuYurumeL")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("ParmakUcuYurumeMinus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("ParmakUcuYurumePlus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("ParmakUcuYurumeR")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("PatellaHipo")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("PatellaHipr")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("PatellaL")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("PatellaN")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("PatellaR")
+                        .HasColumnType("bit");
+
                     b.Property<int>("PatientId")
                         .HasColumnType("int");
 
@@ -995,11 +1432,47 @@ namespace VuqarDoctorBackend.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("PostDrawL")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("PostDrawMinus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("PostDrawPlus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("PostDrawR")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Quadriceps0")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Quadriceps1")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Quadriceps2")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Quadriceps3")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Quadriceps4")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Quadriceps5")
+                        .HasColumnType("bit");
+
                     b.Property<int?>("Reabilitasiya")
                         .HasColumnType("int");
 
                     b.Property<float>("RemainingAmount")
                         .HasColumnType("real");
+
+                    b.Property<bool>("RhombergMinus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("RhombergPlus")
+                        .HasColumnType("bit");
 
                     b.Property<bool>("RightEar")
                         .HasColumnType("bit");
@@ -1025,13 +1498,109 @@ namespace VuqarDoctorBackend.Migrations
                     b.Property<bool>("S")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("S1Hipo")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("S1Hipr")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("S1N")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("SagLatFleksiyon225Empty")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("SagLatFleksiyon225Pain")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("SagLatFleksiyon225Pull")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("SagLatFleksiyon45Empty")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("SagLatFleksiyon45Pain")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("SagLatFleksiyon45Pull")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("SagRotasyon215Empty")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("SagRotasyon215Pain")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("SagRotasyon215Pull")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("SagRotasyon80Empty")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("SagRotasyon80Pain")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("SagRotasyon80Pull")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("Saga")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("ShurgPlus")
                         .HasColumnType("bit");
 
                     b.Property<int?>("SkoliozDegree")
                         .HasColumnType("int");
 
+                    b.Property<bool>("SlrL")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("SlrMinus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("SlrPlus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("SlrR")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("SolLatfleksiyon225Empty")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("SolLatfleksiyon225Pain")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("SolLatfleksiyon225Pull")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("SolLatfleksiyon45Empty")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("SolLatfleksiyon45Pain")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("SolLatfleksiyon45Pull")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("Sola")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Solarotasyon215Empty")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Solarotasyon215Pain")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Solarotasyon215Pull")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Solarotasyon80Empty")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Solarotasyon80Pain")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Solarotasyon80Pull")
                         .HasColumnType("bit");
 
                     b.Property<bool>("Spine")
@@ -1040,20 +1609,131 @@ namespace VuqarDoctorBackend.Migrations
                     b.Property<string>("SpreadingAreasPain")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("SubLukasyonL")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("SubLukasyonMinus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("SubLukasyonPlus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("SubLukasyonR")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("SurgMinus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("T1Hipo")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("T1Hipr")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("T1N")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("TansiyonL")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("TansiyonR")
+                        .HasColumnType("bit");
+
                     b.Property<int?>("Tekar")
                         .HasColumnType("int");
+
+                    b.Property<bool>("TendonitL")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("TendonitMinus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("TendonitPlus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("TendonitR")
+                        .HasColumnType("bit");
 
                     b.Property<int?>("Tens")
                         .HasColumnType("int");
 
+                    b.Property<bool>("TibAnterior0")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("TibAnterior1")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("TibAnterior2")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("TibAnterior3")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("TibAnterior4")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("TibAnterior5")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("TopukYurumeL")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("TopukYurumeMinus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("TopukYurumePlus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("TopukYurumeR")
+                        .HasColumnType("bit");
+
                     b.Property<int?>("Traksiya")
                         .HasColumnType("int");
+
+                    b.Property<bool>("Triceps0")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Triceps1")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Triceps2")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Triceps3")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Triceps4")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Triceps5")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("TricepsHipo")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("TricepsHipr")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("TricepsL")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("TricepsN")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("TricepsR")
+                        .HasColumnType("bit");
 
                     b.Property<int?>("UST")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("UpdatedTime")
                         .HasColumnType("datetime2");
+
+                    b.Property<bool>("VarsavaMinus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("VarsavaPlus")
+                        .HasColumnType("bit");
 
                     b.Property<bool>("VitaminD")
                         .HasColumnType("bit");
@@ -1066,6 +1746,36 @@ namespace VuqarDoctorBackend.Migrations
 
                     b.Property<string>("WhenPainOccurs")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("WrightsL")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("WrightsMinus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("WrightsPlus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("WrightsR")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("YeomansL")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("YeomansMinus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("YeomansPlus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("YeomansR")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("YutkunmaMinus")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("YutkunmaPlus")
+                        .HasColumnType("bit");
 
                     b.Property<int?>("ZerbeDalga")
                         .HasColumnType("int");
@@ -1277,24 +1987,6 @@ namespace VuqarDoctorBackend.Migrations
                     b.Navigation("Diagnose");
 
                     b.Navigation("Treatment");
-                });
-
-            modelBuilder.Entity("VuqarDoctorBackend.Models.Entities.DoctorForm", b =>
-                {
-                    b.HasOne("VuqarDoctorBackend.Models.Entities.Doctor", "Doctor")
-                        .WithMany("DoctorForms")
-                        .HasForeignKey("DoctorId")
-                        .OnDelete(DeleteBehavior.Restrict);
-
-                    b.HasOne("VuqarDoctorBackend.Models.Entities.Patient", "Patient")
-                        .WithOne("DoctorForm")
-                        .HasForeignKey("VuqarDoctorBackend.Models.Entities.DoctorForm", "PatientId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("Doctor");
-
-                    b.Navigation("Patient");
                 });
 
             modelBuilder.Entity("VuqarDoctorBackend.Models.Entities.Document", b =>
@@ -1559,8 +2251,6 @@ namespace VuqarDoctorBackend.Migrations
 
                     b.Navigation("Diagnoses");
 
-                    b.Navigation("DoctorForms");
-
                     b.Navigation("Expenses");
 
                     b.Navigation("Hospitals");
@@ -1595,8 +2285,6 @@ namespace VuqarDoctorBackend.Migrations
             modelBuilder.Entity("VuqarDoctorBackend.Models.Entities.Patient", b =>
                 {
                     b.Navigation("Appointments");
-
-                    b.Navigation("DoctorForm");
 
                     b.Navigation("Treatments");
                 });

@@ -36,12 +36,7 @@ public class HospitalService(CRMDbContext context, IDoctorProvider doctorProvide
 
     public async Task<bool> DeleteHospitalAsync(int id)
     {
-        var doctorForms = await _context.DoctorForms
-      .Where(df => _context.Patients
-          .Any(p => p.HospitalId == id && p.Id == df.PatientId))
-      .ToListAsync();
-        _context.DoctorForms.RemoveRange(doctorForms);
-        await _context.SaveChangesAsync();
+      
 
         var patients = await _context.Patients
             .Where(p => p.HospitalId == id)

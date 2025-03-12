@@ -15,7 +15,6 @@ public class Patient : BaseEntity
     public int HospitalId { get; set; }
     public int? DoctorFormId { get; set; }
     public virtual Hospital Hospital { get; set; } = null!;
-    public virtual DoctorForm? DoctorForm { get; set; }
     public List<Appointment>? Appointments { get; set; }
     public List<Treatment>? Treatments { get; set; }
 }

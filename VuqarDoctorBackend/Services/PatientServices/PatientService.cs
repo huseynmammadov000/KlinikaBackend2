@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using AutoMapper;
+using Microsoft.EntityFrameworkCore;
 using VuqarDoctorBackend.Data;
 using VuqarDoctorBackend.Models.DTOs.Appointment;
 using VuqarDoctorBackend.Models.DTOs.Pagination;
@@ -9,16 +10,16 @@ using VuqarDoctorBackend.Providers;
 
 namespace VuqarDoctorBackend.Services.PatientServices;
 
-public class PatientService(CRMDbContext context, IDoctorProvider doctorProvider) : IPatientService
+public class PatientService(CRMDbContext context, IDoctorProvider doctorProvider,IMapper mapper) : IPatientService
 {
     private readonly CRMDbContext _context = context;
     private readonly IDoctorProvider _doctorProvider = doctorProvider;
+    private readonly IMapper _mapper = mapper;
     public async Task<PaginatedListDto<GetAllPatientsResponse>> GetPatientsAsync(PaginationRequest paginationRequest)
     {
         var doctorId = _doctorProvider.GetDoctorId();
         var query = _context.Patients.AsQueryable();
 
-        // Apply pagination
         var totalItems = await query.CountAsync();
         var patients = await query
             .Skip((paginationRequest.Page - 1) * paginationRequest.PageSize)
@@ -26,20 +27,9 @@ public class PatientService(CRMDbContext context, IDoctorProvider doctorProvider
             .Include(p => p.Hospital)
             .ToListAsync();
 
-        // Map to GetAllPatientsResponse
-        var patientDtos = patients
-            .Where(p => p.DoctorId == doctorId)
-            .Select(patient => new GetAllPatientsResponse
-            {
-                Id = patient.Id,
-                FullName = patient.FullName,
-                Phone = patient.PhoneNumber,
-                Gender = patient.Gender.ToString(),
-                Age = patient.BirthDate.HasValue ? DateTime.Now.Year - patient.BirthDate.Value.Year : 0,
-                Hospital = patient.Hospital.Name
-            }).ToList();
+		var patientDtos = _mapper.Map<List<GetAllPatientsResponse>>(patients);
 
-        var paginationMeta = new PaginationMeta(paginationRequest.Page, paginationRequest.PageSize, totalItems);
+		var paginationMeta = new PaginationMeta(paginationRequest.Page, paginationRequest.PageSize, totalItems);
 
         return new PaginatedListDto<GetAllPatientsResponse>(patientDtos, paginationMeta);
     }
@@ -77,54 +67,17 @@ public class PatientService(CRMDbContext context, IDoctorProvider doctorProvider
 
         if (patient == null) return null!;
 
-        var response = new GetPatientByIdResponse
-        {
-            FullName = patient.FullName,
-            PhoneNumber = patient.PhoneNumber,
-            BirthDate = patient.BirthDate,
-            Gender = patient.Gender.ToString(),
-            Insurance = patient.Insurance ?? "Not Provided",
-            DoctorReferral = patient.DoctorReferral ?? "N/A",
-            HospitalId = patient.HospitalId,
-            HospitalName = patient.Hospital?.Name ?? "Unknown",
-            DoctorFormId = patient.DoctorFormId ?? 0, // Null kontrolü
-            DoctorId = patient.DoctorId ?? "",
+		return _mapper.Map<GetPatientByIdResponse>(patient);
 
-            Appointments = patient.Appointments?.Select(a => new AppointmentDto
-            {
-                Id = a.Id,
-                Date = a.Date,
-                Status = a.IsCancelled ? "Cancelled" : a.IsFinished ? "Finished" : "Pending"
-            }).ToList() ?? new List<AppointmentDto>(),
-
-            Treatments = patient.Treatments?.Select(t => new TreatmentDto
-            {
-                Id = t.Id,
-                Date = t.Date,
-                ServicesName = t.ServiceTreatments?.Select(st => st.Service.Name).ToList() ?? new List<string>()
-            }).ToList() ?? new List<TreatmentDto>()
-        };
-
-        return response;
-
-    }
+	}
 
     public async Task<Patient> CreatePatientAsync(CreatePatientDto patientDto)
     {
         var doctorId = _doctorProvider.GetDoctorId();
 
-        var patient = new Patient
-        {
-            FullName = patientDto.FullName,
-            PhoneNumber = patientDto.Phone,
-            HospitalId = patientDto.HospitalId,
-            BirthDate = patientDto.Birthday,
-            Gender = patientDto.Gender,
-            Insurance = patientDto.Insurance,
-            DoctorReferral = patientDto.DoctorReferral,
-            DoctorId = doctorId
-        };
-        _context.Patients.Add(patient);
+		var patient = _mapper.Map<Patient>(patientDto);
+		patient.DoctorId = doctorId;
+		_context.Patients.Add(patient);
         await _context.SaveChangesAsync();
         return patient;
     }
@@ -136,18 +89,12 @@ public class PatientService(CRMDbContext context, IDoctorProvider doctorProvider
 
         if (patient == null) return false;
 
-        // Update patient fields
-        patient.FullName = request.FullName;
-        patient.PhoneNumber = request.Phone;
-        patient.HospitalId = request.HospitalId;
-        patient.BirthDate = request.BirthDay;
-        if (request.Gender is not null) patient.Gender = request.Gender.Value;
-        patient.Insurance = request.Insurance;
-        patient.DoctorReferral = request.DoctorReferral;
+		_mapper.Map(request, patient);
 
-        _context.Entry(patient).State = EntityState.Modified;
+		_context.Entry(patient).State = EntityState.Modified;
         try
         {
+            _context.Patients.Update(patient);
             await _context.SaveChangesAsync();
             return true;
         }
@@ -169,19 +116,15 @@ public class PatientService(CRMDbContext context, IDoctorProvider doctorProvider
 
         if (patient == null) return false;
 
-        var relatedForms = _context.DoctorForms.Where(df => df.PatientId == patientId);
-        _context.DoctorForms.RemoveRange(relatedForms);
+     
 
-        // Remove related TreatmentFormContents
         foreach (var treatment in patient.Treatments!)
         {
             _context.TreatmentFormContents.RemoveRange(treatment.TreatmentFormContents!);
         }
 
-        // Remove related Treatments
         _context.Treatments.RemoveRange(patient.Treatments);
 
-        // Remove the Patient
         _context.Patients.Remove(patient);
         await _context.SaveChangesAsync();
         return true;

@@ -1,5 +1,8 @@
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.FileProviders;
 using VuqarDoctorBackend;
+using VuqarDoctorBackend.Models.DTOs.Treatment;
+using VuqarDoctorBackend.Models.Entities;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,7 +15,13 @@ builder.Services.AddAuthenticationAndAuthorization(builder.Configuration);
 builder.Services.AddDomainServices(builder.Configuration);
 builder.Services.AddCRMContext(builder.Configuration);
 builder.Services.AddCorsHandle();
+builder.Services.AddAutoMapper(builder.Configuration);
 
+builder.Services.AddControllers()
+	.AddJsonOptions(options =>
+	{
+		options.JsonSerializerOptions.Converters.Add(new TreatmentRequestConverter());
+	});
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -29,6 +38,7 @@ app.UseStaticFiles(new StaticFileOptions
     FileProvider = new PhysicalFileProvider(Path.Combine(Directory.GetCurrentDirectory(), "uploads")),
     RequestPath = "/uploads"
 });
+
 
 app.UseCors();
 

@@ -14,7 +14,6 @@ public class Doctor : IdentityUser
     public DateTime? RefreshTokenExpiryTime { get; set; }
     public TimeOnly? AppointmentDuration { get; set; }
     public string? OTP { get; set; }
-    public virtual List<DoctorForm>? DoctorForms { get; set; }
     public virtual List<Patient> Patients { get; set; } = [];
     public virtual List<Hospital>? Hospitals { get; set; }
     public virtual List<Diagnose>? Diagnoses { get; set; }

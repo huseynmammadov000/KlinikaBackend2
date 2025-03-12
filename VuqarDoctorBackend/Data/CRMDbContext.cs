@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using System.Reflection.Emit;
+using System.Text.Json;
 using VuqarDoctorBackend.Models.Entities;
 
 namespace VuqarDoctorBackend.Data;
@@ -9,7 +11,6 @@ public class CRMDbContext(DbContextOptions options) : IdentityDbContext<Doctor>(
 {
     public DbSet<Appointment> Appointments { get; set; }
     public DbSet<Diagnose> Diagnoses { get; set; }
-    public DbSet<DoctorForm> DoctorForms { get; set; }
     public DbSet<DiagnoseTreatment> DiagnoseTreatments { get; set; }
     public DbSet<Document> Documents { get; set; }
     public DbSet<Expense> Expenses { get; set; }
@@ -116,18 +117,6 @@ public class CRMDbContext(DbContextOptions options) : IdentityDbContext<Doctor>(
             .HasForeignKey(p => p.DoctorId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.Entity<DoctorForm>()
-               .HasOne(df => df.Doctor)
-               .WithMany(d => d.DoctorForms)
-               .HasForeignKey(df => df.DoctorId)
-               .OnDelete(DeleteBehavior.Restrict);
-
-
-        builder.Entity<DoctorForm>()
-            .HasOne(df => df.Patient)
-            .WithOne(p => p.DoctorForm)
-            .HasForeignKey<DoctorForm>(df => df.PatientId)
-            .OnDelete(DeleteBehavior.Restrict);
 
         builder.Entity<Patient>()
             .HasOne(p => p.Doctor)
@@ -154,8 +143,15 @@ public class CRMDbContext(DbContextOptions options) : IdentityDbContext<Doctor>(
             .HasForeignKey(t => t.CategoryId)
             .OnDelete(DeleteBehavior.SetNull);
 
-
-        builder.Entity<Treatment>()
+		builder.Entity<Treatment>()
+	   .Property(t => t.Organs)
+	   .HasConversion(
+		   v => JsonSerializer.Serialize(v ?? new Dictionary<string, bool>(), (JsonSerializerOptions)null),
+		   v => string.IsNullOrEmpty(v)
+			   ? new Dictionary<string, bool>()
+			   : JsonSerializer.Deserialize<Dictionary<string, bool>>(v, (JsonSerializerOptions)null)
+	   );
+		builder.Entity<Treatment>()
             .HasOne(t => t.Hospital)
             .WithMany(h => h.Treatments)
             .HasForeignKey(t => t.HospitalId)

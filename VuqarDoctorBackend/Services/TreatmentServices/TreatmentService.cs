@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using AutoMapper;
+using Microsoft.EntityFrameworkCore;
 using System.Collections.Generic;
 using VuqarDoctorBackend.Data;
 using VuqarDoctorBackend.Models.DTOs.Diagnose;
@@ -13,11 +14,11 @@ using VuqarDoctorBackend.Providers;
 
 namespace VuqarDoctorBackend.Services.TreatmentServices;
 
-public class TreatmentService(CRMDbContext context, IDoctorProvider doctorProvider) : ITreatmentService
+public class TreatmentService(CRMDbContext context, IDoctorProvider doctorProvider,IMapper mapper) : ITreatmentService
 {
 	private readonly CRMDbContext _context = context;
 	private readonly IDoctorProvider _doctorProvider = doctorProvider;
-
+	private readonly IMapper _mapper = mapper;
 	public async Task<PaginatedListDto<GetTreatmentsResponse>> GetTreatmentsAsync(PaginationRequest paginationRequest)
 	{
 		var doctorId = _doctorProvider.GetDoctorId();
@@ -35,16 +36,7 @@ public class TreatmentService(CRMDbContext context, IDoctorProvider doctorProvid
 			.Take(paginationRequest.PageSize)
 			.ToListAsync();
 
-		var treatmentResponses = treatments.Select(t => new GetTreatmentsResponse
-		{
-			Id = t.Id,
-			PatientName = $"{t.Patient.FullName}",
-			Date = t.Date,
-			Hour = t.Hour,
-			Minute = t.Minute,
-			ServiceNames = t.ServiceTreatments!.Select(st => st.Service.Name).ToList(),
-			DiagnoseNames = t.DiagnoseTreatments.Select(dt => dt.Diagnose.Name).ToList()
-		}).ToList();
+		var treatmentResponses = _mapper.Map<List<GetTreatmentsResponse>>(treatments);
 
 		var paginationMeta = new PaginationMeta(paginationRequest.Page, paginationRequest.PageSize, totalItems);
 
@@ -71,110 +63,7 @@ public class TreatmentService(CRMDbContext context, IDoctorProvider doctorProvid
 
 		if (treatment == null) return null!;
 
-		var response = new GetTreatmentByIdResponse
-		{
-			C = treatment.C,
-			S = treatment.S,
-			KifotukDurus = treatment.KifotukDurus,
-			CobbDegree = treatment.CobbDegree,
-			Tekar = treatment.Tekar,
-			Traksiya = treatment.Traksiya,
-			FMS = treatment.FMS,
-			UST = treatment.UST,
-			IqlaTerapiya = treatment.IqlaTerapiya,
-			IsSkolioz = treatment.IsSkolioz,
-			Kayro = treatment.Kayro,
-			Saga = treatment.Saga,
-			Sola = treatment.Sola,
-			Reabilitasiya = treatment.Reabilitasiya,
-			SkoliozDegree = treatment.SkoliozDegree,
-			ColeDogru = treatment.ColeDogru,
-			IceDogru = treatment.IceDogru,
-			Tens = treatment.Tens,
-			ZerbeDalga = treatment.ZerbeDalga,
-			Id = treatment.Id,
-			PatientId = treatment.PatientId,
-			PatientName = $"{treatment.Patient.FullName} - {treatment.Patient.PhoneNumber}",
-			HospitalId = treatment.HospitalId,
-			HospitalName = treatment.Hospital.Name,
-			CategoryId = treatment.CategoryId,
-			CategoryName = treatment.Category?.Name,
-			Hour = treatment.Hour,
-			Minute = treatment.Minute,
-			Date = treatment.Date,
-			Amount = treatment.Amount,
-			RemainingAmount = treatment.RemainingAmount,
-
-			Complaint = treatment.Complaint,
-			PainLevel = treatment.PainLevel,
-			OldDisease = treatment.OldDisease,
-			MedicineIntake = treatment.MedicineIntake,
-			HasDiabetes = treatment.HasDiabetes,
-			HasAllergy = treatment.HasAllergy,
-			HasTrauma = treatment.HasTrauma,
-			HasInfection = treatment.HasInfection,
-			VitaminD = treatment.VitaminD,
-			BloddPressure = treatment.BloddPressure,
-			WhenDidItStart = treatment.WhenDidItStart,
-			PainFactors = treatment.PainFactors,
-			painRelievingFactors = treatment.painRelievingFactors,
-			SpreadingAreasPain = treatment.SpreadingAreasPain,
-			WhenPainOccurs = treatment.WhenPainOccurs,
-			HowLongPainLast = treatment.HowLongPainLast,
-			IsAkut = treatment.IsAkut,
-			IsXroniki = treatment.IsXroniki,
-			IsYanma = treatment.IsYanma,
-			IsBatma = treatment.IsBatma,
-			IsKut = treatment.IsKut,
-			IsZonklayici = treatment.IsZonklayici,
-
-			RightKnee = treatment.RightKnee,
-			LeftKnee = treatment.LeftKnee,
-			Back = treatment.Back,
-			Neck = treatment.Neck,
-			Waist = treatment.Waist,
-			RightHeel = treatment.RightHeel,
-			LeftHeel = treatment.LeftHeel,
-			RightHip = treatment.RightHip,
-			LeftHip = treatment.LeftHip,
-			Coccyx = treatment.Coccyx,
-			RightElbow = treatment.RightElbow,
-			LeftElbow = treatment.LeftElbow,
-			RightShoulder = treatment.RightShoulder,
-			LeftShoulder = treatment.LeftShoulder,
-			RightWrist = treatment.RightWrist,
-			LeftWrist = treatment.LeftWrist,
-			Chin = treatment.Chin,
-			RightEar = treatment.RightEar,
-			LeftEar = treatment.LeftEar,
-			Spine = treatment.Spine,
-
-
-
-
-			Services = treatment.ServiceTreatments!.Select(dt => new GetServicesResponse
-			{
-				Id = dt.ServiceId,
-				Name = dt.Service.Name
-			}).ToList(),
-			Diagnoses = treatment.DiagnoseTreatments.Select(dt => new GetDiagnosesResponse
-			{
-				Id = dt.DiagnoseId,
-				Name = dt.Diagnose.Name
-			}).ToList(),
-			Reabitoloqs = treatment.ReabitoloqTreatments.Select(rt => new GetReabitoloqsResponse
-			{
-				Id = rt.ReabitoloqId,
-				Name = rt.Reabitoloq.Name
-			}).ToList(),
-			TreatmentForms = treatment.TreatmentFormContents!.Select(tfc => new TreatmentFormDto
-			{
-				Id = tfc.TreatmentFormId,
-				Name = tfc.TreatmentForm.Name,
-				Content = tfc.Content!
-			}).ToList(),
-			DocumentUrls = treatment.Documents.Select(d => d.Url).ToList()!
-		};
+		var response = _mapper.Map<GetTreatmentByIdResponse>(treatment);
 
 		return response;
 	}
@@ -192,86 +81,8 @@ public class TreatmentService(CRMDbContext context, IDoctorProvider doctorProvid
 
 
 
-			var treatment = new Treatment
-			{
-				ZerbeDalga = request.ZerbeDalga,
-				Tens = request.Tens,
-				IceDogru = request.IceDogru,
-				ColeDogru = request.ColeDogru,
-				Saga = request.Saga,
-				Sola = request.Sola,
-				SkoliozDegree = request.SkoliozDegree,
-				Reabilitasiya = request.Reabilitasiya,
-				C = request.C,
-				S = request.S,
-				KifotukDurus = request.KifotukDurus,
-				CobbDegree = request.CobbDegree,
-				FMS = request.FMS,
-				UST = request.UST,
-				IqlaTerapiya = request.IqlaTerapiya,
-				Traksiya = request.Traksiya,
-				IsSkolioz = request.IsSkolioz,
-				Kayro = request.Kayro,
-				Tekar = request.Tekar,
-				PatientId = request.PatientId,
-				HospitalId = request.HospitalId,
-
-
-				PatientName = request.PatientName,
-				Complaint = request.Complaint,
-				PainLevel = request.PainLevel,
-				OldDisease = request.OldDisease,
-				MedicineIntake = request.MedicineIntake,
-				HasDiabetes = request.HasDiabetes,
-				HasAllergy = request.HasAllergy,
-				HasTrauma = request.HasTrauma,
-				HasInfection = request.HasInfection,
-				VitaminD = request.VitaminD,
-				BloddPressure = request.BloddPressure,
-				WhenDidItStart = request.WhenDidItStart,
-				PainFactors = request.PainFactors,
-				painRelievingFactors = request.painRelievingFactors,
-				SpreadingAreasPain = request.SpreadingAreasPain,
-				WhenPainOccurs = request.WhenPainOccurs,
-				HowLongPainLast = request.HowLongPainLast,
-				IsAkut = request.IsAkut,
-				IsXroniki = request.IsXroniki,
-				IsYanma = request.IsYanma,
-				IsBatma = request.IsBatma,
-				IsKut = request.IsKut,
-				IsZonklayici = request.IsZonklayici,
-
-				RightKnee = request.RightKnee,
-				LeftKnee = request.LeftKnee,
-				Back = request.Back,
-				Neck = request.Neck,
-				Waist = request.Waist,
-				RightHeel = request.RightHeel,
-				LeftHeel = request.LeftHeel,
-				RightHip = request.RightHip,
-				LeftHip = request.LeftHip,
-				Coccyx = request.Coccyx,
-				RightElbow = request.RightElbow,
-				LeftElbow = request.LeftElbow,
-				RightShoulder = request.RightShoulder,
-				LeftShoulder = request.LeftShoulder,
-				RightWrist = request.RightWrist,
-				LeftWrist = request.LeftWrist,
-				Chin = request.Chin,
-				RightEar = request.RightEar,
-				LeftEar = request.LeftEar,
-				Spine = request.Spine,
-				//CategoryId = request.CategoryId , // Null olmasını destekle
-
-
-				DoctorId = doctorId,
-				Date = request.Date,
-				Hour = request.Hour,
-				Minute = request.Minute,
-				Amount = request.Amount,
-				RemainingAmount = request.RemainingAmount,
-			};
-
+			var treatment = _mapper.Map<Treatment>(request);
+			treatment.DoctorId = doctorId;
 			if (request.CategoryId != null && request.ServicesId.Any())
 			{
 				treatment.CategoryId = request.CategoryId;
@@ -398,76 +209,8 @@ public class TreatmentService(CRMDbContext context, IDoctorProvider doctorProvid
 
 		if (treatment == null) return false;
 
-		treatment.ZerbeDalga = request.ZerbeDalga;
-		treatment.Tens = request.Tens;
-		treatment.C = request.C;
-		treatment.S = request.S;
-		treatment.KifotukDurus = request.KifotukDurus;
-		treatment.SkoliozDegree = request.SkoliozDegree;
-		treatment.Reabilitasiya = request.Reabilitasiya;
-		treatment.Saga = request.Saga;
-		treatment.Sola = request.Sola;
-		treatment.IceDogru = request.IceDogru;
-		treatment.ColeDogru = request.ColeDogru;
-		treatment.CobbDegree = request.CobbDegree;
-		treatment.FMS = request.FMS;
-		treatment.UST = request.UST;
-        treatment.IqlaTerapiya = request.IqlaTerapiya;
-		treatment.Traksiya = request.Traksiya;
-		treatment.IsSkolioz = request.IsSkolioz;
-		treatment.Kayro = request.Kayro;
-		treatment.Tekar = request.Tekar;
-		treatment.PatientId = request.PatientId;
-		treatment.HospitalId = request.HospitalId;
-		treatment.Date = request.Date;
-		treatment.Hour = request.Hour;
-		treatment.Minute = request.Minute;
-		treatment.PatientName = request.PatientName;
-		treatment.Amount = request.Amount;
-		treatment.RemainingAmount = request.RemainingAmount;
+		_mapper.Map(request, treatment);
 
-		treatment.Complaint = request.Complaint;
-		treatment.PainLevel = request.PainLevel;
-		treatment.OldDisease = request.OldDisease;
-		treatment.MedicineIntake = request.MedicineIntake;
-		treatment.HasDiabetes = request.HasDiabetes;
-		treatment.HasAllergy = request.HasAllergy;
-		treatment.HasTrauma = request.HasTrauma;
-		treatment.HasInfection = request.HasInfection;
-		treatment.VitaminD = request.VitaminD;
-		treatment.BloddPressure = request.BloddPressure;
-		treatment.WhenDidItStart = request.WhenDidItStart;
-		treatment.PainFactors = request.PainFactors;
-		treatment.painRelievingFactors = request.painRelievingFactors;
-		treatment.SpreadingAreasPain = request.SpreadingAreasPain;
-		treatment.WhenPainOccurs = request.WhenPainOccurs;
-		treatment.HowLongPainLast = request.HowLongPainLast;
-		treatment.IsAkut = request.IsAkut;
-		treatment.IsXroniki = request.IsXroniki;
-		treatment.IsYanma = request.IsYanma;
-		treatment.IsBatma = request.IsBatma;
-		treatment.IsKut = request.IsKut;
-		treatment.IsZonklayici = request.IsZonklayici;
-		treatment.RightKnee = request.RightKnee;
-		treatment.LeftKnee = request.LeftKnee;
-		treatment.Back = request.Back;
-		treatment.Neck = request.Neck;
-		treatment.Waist = request.Waist;
-		treatment.RightHeel = request.RightHeel;
-		treatment.LeftHeel = request.LeftHeel;
-		treatment.RightHip = request.RightHip;
-		treatment.LeftHip = request.LeftHip;
-		treatment.Coccyx = request.Coccyx;
-		treatment.RightElbow = request.RightElbow;
-		treatment.LeftElbow = request.LeftElbow;
-		treatment.RightShoulder = request.RightShoulder;
-		treatment.LeftShoulder = request.LeftShoulder;
-		treatment.RightWrist = request.RightWrist;
-		treatment.LeftWrist = request.LeftWrist;
-		treatment.Chin = request.Chin;
-		treatment.RightEar = request.RightEar;
-		treatment.LeftEar = request.LeftEar;
-		treatment.Spine = request.Spine;
 
 		var existingServiceIds = treatment.ServiceTreatments!.Select(st => st.ServiceId).ToList();
 		var newServiceIds = request.ServiceIds.Except(existingServiceIds).ToList();

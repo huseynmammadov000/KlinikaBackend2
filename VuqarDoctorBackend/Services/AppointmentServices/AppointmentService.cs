@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using AutoMapper;
+using Microsoft.EntityFrameworkCore;
 using VuqarDoctorBackend.Data;
 using VuqarDoctorBackend.DoctorConfiguration;
 using VuqarDoctorBackend.Models.DTOs.Appointment;
@@ -9,47 +10,37 @@ using VuqarDoctorBackend.Providers;
 
 namespace VuqarDoctorBackend.Services.AppointmentServices;
 
-public class AppointmentService(CRMDbContext context, IDoctorProvider doctorProvider, DoctorConfig config) : IAppointmentService
+public class AppointmentService(CRMDbContext context, IDoctorProvider doctorProvider, DoctorConfig config,IMapper mapper) : IAppointmentService
 {
     private readonly CRMDbContext _context = context;
     private readonly IDoctorProvider _doctorProvider = doctorProvider;
     private readonly HttpClient _httpClient = new HttpClient();
     private readonly DoctorConfig _config = config;
+    private readonly IMapper _mapper = mapper;
 
     public async Task<PaginatedListDto<GetAllAppointmentsPaginationResponse>> GetAllAppointmentsAsync(PaginationRequest request)
     {
-        var doctorId = _doctorProvider.GetDoctorId();
-        var query = _context.Appointments
-            .Where(a => a.DoctorId == doctorId)
-            .Include(a => a.Patient)
-            .Include(a => a.ServiceAppointments)!.ThenInclude(sa => sa.Service)
-            .Include(a => a.Hospital)
-            .AsQueryable();
+		var doctorId = _doctorProvider.GetDoctorId();
+		var query = _context.Appointments
+			.Where(a => a.DoctorId == doctorId)
+			.Include(a => a.Patient)
+			.Include(a => a.ServiceAppointments)!.ThenInclude(sa => sa.Service)
+			.Include(a => a.Hospital)
+			.AsQueryable();
 
-        var totalItems = await query.CountAsync();
+		var totalItems = await query.CountAsync();
 
-        var appointments = await query
-            .Skip((request.Page - 1) * request.PageSize)
-            .Take(request.PageSize)
-            .ToListAsync();
+		var appointments = await query
+			.Skip((request.Page - 1) * request.PageSize)
+			.Take(request.PageSize)
+			.ToListAsync();
 
-        var appointmentDtos = appointments.Select(a => new GetAllAppointmentsPaginationResponse
-        {
-            Id = a.Id,
-            PatientName = a.Patient.FullName,
-            Phone = a.Patient.PhoneNumber,
-            ServiceNames = a.ServiceAppointments!.Select(sa => sa.Service.Name).ToList(),
-            Date = a.Date.ToString("yyyy-MM-dd"),
-            Time = a.Date.ToString("HH:mm"),
-            Hospital = a.Hospital.Name,
-            Status = a.IsCancelled ? "Cancelled" : a.IsFinished ? "Finished" : "Pending",
-            Payment = (int)a.Payment
-        }).ToList();
+		var appointmentDtos = _mapper.Map<List<GetAllAppointmentsPaginationResponse>>(appointments);
 
-        var paginationMeta = new PaginationMeta(request.Page, request.PageSize, totalItems);
+		var paginationMeta = new PaginationMeta(request.Page, request.PageSize, totalItems);
 
-        return new PaginatedListDto<GetAllAppointmentsPaginationResponse>(appointmentDtos, paginationMeta);
-    }
+		return new PaginatedListDto<GetAllAppointmentsPaginationResponse>(appointmentDtos, paginationMeta);
+	}
 
     public async Task<List<GetAllAppointmentsCalendarResponse>> GetAllAppointmentsCalendarAsync()
     {
@@ -76,15 +67,7 @@ public class AppointmentService(CRMDbContext context, IDoctorProvider doctorProv
             .Include(a => a.Patient)
             .ToListAsync();
 
-        var appointmentDtos = appointments.Select(a => new GetAppointmentsByDateResponse
-        {
-            Id = a.Id,
-            PatientFullName = $"{a.Patient.FullName}",
-            PhoneNumber = a.Patient.PhoneNumber,
-            Time = a.Date.ToString("HH:mm"),
-            Status = a.IsCancelled ? "Cancelled" : a.IsFinished ? "Finished" : "Pending",
-
-        }).ToList();
+        var appointmentDtos = _mapper.Map<List<GetAppointmentsByDateResponse>>(appointments);
 
         return appointmentDtos;
     }
@@ -113,27 +96,8 @@ public class AppointmentService(CRMDbContext context, IDoctorProvider doctorProv
 
         if (appointment == null) return null!;
 
-        return new GetAppointmentByIdResponse
-        {
-            Id = appointment.Id,
-            PatientId = appointment.PatientId,
-            Services = appointment.ServiceAppointments!.Select(dt => new GetServicesResponse
-            {
-                Id = dt.ServiceId,
-                Name = dt.Service.Name
-            }).ToList(),
-            ReabitoloqId = appointment.ReabitoloqId,
-            HospitalId = appointment.HospitalId,
-            HospitalName = appointment.Hospital.Name,
-            Price = appointment.Price,
-            DoctorPrice = appointment.DoctorPrice,
-            Date = DateOnly.FromDateTime(appointment.Date),
-            Time = TimeOnly.FromDateTime(appointment.Date),
-            Appeal = appointment.Appeal,
-            Payment = appointment.Payment,
-            Status = appointment.IsCancelled ? "Cancelled" : appointment.IsFinished ? "Finished" : "Pending"
-        };
-    }
+		return _mapper.Map<GetAppointmentByIdResponse>(appointment);
+	}
 
     public async Task<bool> AppointmentAddPriceAsync(AddPriceRequest request)
     {
@@ -161,23 +125,12 @@ public class AppointmentService(CRMDbContext context, IDoctorProvider doctorProv
         try
         {
             var doctorId = _doctorProvider.GetDoctorId();
-            var appointmentDateTime = new DateTime(request.Date.Year, request.Date.Month, request.Date.Day, request.Time.Hour, request.Time.Minute, request.Time.Second);
 
-            var appointment = new Appointment
-            {
-                PatientId = request.PatientId,
-                HospitalId = request.HospitalId,
-                Payment = request.Payment,
-                Date = appointmentDateTime,
-                Appeal = request.Appeal,
-                DoctorId = doctorId,
-                IsPending = true,
-                IsFinished = false,
-                IsCancelled = false
-            };
+			var appointment = _mapper.Map<Appointment>(request);
+			appointment.DoctorId = doctorId;
 
 
-            var services = await _context.Services.Where(s => request.ServicesId.Contains(s.Id)).ToListAsync();
+			var services = await _context.Services.Where(s => request.ServicesId.Contains(s.Id)).ToListAsync();
             foreach (var service in services)
             {
                 var serviceAppointment = new ServiceAppointment
@@ -215,31 +168,9 @@ public class AppointmentService(CRMDbContext context, IDoctorProvider doctorProv
 
             if (appointment == null) return false;
 
-            // Null kontrolü
-            if (request.Date == null || request.Time == null)
-                throw new ArgumentException("Date and Time cannot be null");
+			_mapper.Map(request, appointment);
 
-            appointment.PatientId = request.PatientId;
-            appointment.ReabitoloqId = request.ReabitoloqId;
-            appointment.HospitalId = request.HospitalId;
-            appointment.Price = request.Price ?? 0;
-            appointment.DoctorPrice = request.DoctorPrice ?? 0;
-            appointment.Date = new DateTime(
-                request.Date.Year,
-                request.Date.Month,
-                request.Date.Day,
-                request.Time.Hour,
-                request.Time.Minute,
-                request.Time.Second
-            );
-            appointment.Appeal = request.Appeal;
-            appointment.Payment = request.Payment;
-            appointment.IsCancelled = request.Status == "Cancelled";
-            appointment.IsFinished = request.Status == "Finished";
-            appointment.IsPending = request.Status == "Pending";
-
-            // Service işlemleri
-            var existingServiceIds = appointment.ServiceAppointments?.Select(st => st.ServiceId).ToList() ?? new List<int>();
+			var existingServiceIds = appointment.ServiceAppointments?.Select(st => st.ServiceId).ToList() ?? new List<int>();
             var newServiceIds = request.ServiceIds?.Except(existingServiceIds).ToList() ?? new List<int>();
             var removedServiceIds = existingServiceIds.Except(request.ServiceIds ?? new List<int>()).ToList();
 
@@ -274,7 +205,6 @@ public class AppointmentService(CRMDbContext context, IDoctorProvider doctorProv
         }
         catch (Exception ex)
         {
-            // Hata loglama
             Console.Error.WriteLine($"Error updating appointment: {ex.Message}");
             throw;
         }
@@ -304,9 +234,8 @@ public class AppointmentService(CRMDbContext context, IDoctorProvider doctorProv
 
         if (appointment == null) return false;
 
-        appointment.Price = request.Price;
-        appointment.ReabitoloqId = request.ReabitoloqId;
-        appointment.IsFinished = true;
+		_mapper.Map(request, appointment);
+		appointment.IsFinished = true;
         appointment.IsPending = false;
         _context.Entry(appointment).State = EntityState.Modified;
         await _context.SaveChangesAsync();
